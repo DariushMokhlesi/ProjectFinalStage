@@ -1,0 +1,32 @@
+<h1>Workout Log</h1>
+<a href="/add">+ Add lift</a>
+<a href="/report">View report</a>
+
+<table border="1" cellpadding="5">
+  <tr>
+    <th>Date</th>
+    <th>Exercise</th>
+    <th>Split</th>
+    <th>Muscle</th>
+    <th>Weight</th>
+    <th>Reps</th>
+    <th></th>
+  </tr>
+  {% for l in lifts %}
+  <tr>
+    <td>{{ l.date }}</td>
+    <td>{{ l.exercise.name }}</td>
+    <td>{{ l.exercise.split.name }}</td>
+    <td>{{ l.exercise.muscle_group.name }}</td>
+    <td>{{ l.weight }}</td>
+    <td>{{ l.reps }}</td>
+    <td>
+      <a href="/edit/{{ l.id }}">Edit</a>
+      <form method="post" action="/delete/{{ l.id }}">
+        <button>Delete</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+

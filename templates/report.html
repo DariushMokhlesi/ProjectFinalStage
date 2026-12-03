@@ -1,0 +1,43 @@
+<h1>Workout Report</h1>
+<a href="/">Back</a>
+
+<form method="get">
+    <p>
+        Split:
+        <select name="split_id">
+        {% for s in splits %}
+            <option value="{{ s.id }}">{{ s.name }}</option>
+            {% endfor %}
+        </select>
+    </p>
+    <p>
+        From: <input type="date" name="start">
+        To: <input type="date" name="end">
+    </p>
+    <button>Run report</button>
+</form>
+
+{% if stats %}
+    <h2>Stats</h2>
+    <p>Sets: {{ stats.sets }}</p>
+    <p>Average weight: {{ stats.avg_weight }}</p>
+    <p>Max weight: {{ stats.max_weight }}</p>
+
+    <table border="1" cellpadding="5">
+        <tr>
+            <th>Date</th>
+            <th>Exercise</th>
+            <th>Weight</th>
+            <th>Reps</th>
+        </tr>
+        {% for r in rows %}
+        <tr>
+            <td>{{ r.date }}</td>
+            <td>{{ r.exercise }}</td>
+            <td>{{ r.weight }}</td>
+            <td>{{ r.reps }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+{% endif %}
+
